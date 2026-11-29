@@ -5,6 +5,7 @@ import random
 import math
 import io
 import json
+import shutil
 from datetime import datetime
 from PIL import Image as PilImage
 
@@ -250,7 +251,7 @@ class SpectrumAnalyzer(Widget):
                 Rectangle(pos=(x, self.y), size=(bar_w, h))
 
 # --- APP ---
-class OnlyAudioPlayer(App):
+class MelophilyApp(App):
     playlist = []
     current_index = 0
     is_paused = False
@@ -432,11 +433,19 @@ class OnlyAudioPlayer(App):
 
     # --- GESTION FICHIERS UTILISATEUR ---
     def get_state_file(self):
-        # Retourne le chemin sûr vers AppData/OnlyAudio/state.json
+        # ~/.config/melophily/state.json
         data_dir = self.user_data_dir
         if not os.path.exists(data_dir):
             os.makedirs(data_dir)
-        return os.path.join(data_dir, 'state.json')
+        state_file = os.path.join(data_dir, 'state.json')
+        # Reprend une liste enregistrée sous l'ancien nom (OnlyAudio) ; l'original reste en place.
+        old_file = os.path.join(os.path.dirname(data_dir), 'onlyaudioplayer', 'state.json')
+        if not os.path.exists(state_file) and os.path.exists(old_file):
+            try:
+                shutil.copy2(old_file, state_file)
+            except OSError as e:
+                print(f"Ancienne liste non reprise: {e}")
+        return state_file
 
     def save_state(self):
         try:
@@ -996,4 +1005,4 @@ class OnlyAudioPlayer(App):
         }
 
 if __name__ == '__main__':
-    OnlyAudioPlayer().run()
+    MelophilyApp().run()
