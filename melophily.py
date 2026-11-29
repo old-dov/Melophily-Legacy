@@ -576,12 +576,21 @@ class MelophilyApp(App):
                 with open(path, 'r') as f:
                     data = json.load(f)
                 tracks = data if isinstance(data, list) else data.get('playlist', [])
-                for t in tracks:
+                for t in map(self._stable_path, tracks):
                     if t not in self.playlist and os.path.exists(t):
                         self.playlist.append(t)
                 self.refresh_playlist_ui()
             except Exception as e:
                 print(f"Erreur open PL: {e}")
+
+    def _stable_path(self, path):
+        # La clé peut changer de point de montage ; ~/Music/cle la suit (voir start.sh).
+        link = os.path.expanduser('~/Music/cle')
+        if os.path.islink(link):
+            mount = os.path.realpath(link)
+            if path.startswith(mount + os.sep):
+                return link + path[len(mount):]
+        return path
 
     def _show_chooser(self, dirselect):
         filters = ['*.mp3', '*.wav', '*.flac', '*.ogg', '*.m4a', '*.aac'] if not dirselect else []
@@ -596,6 +605,7 @@ class MelophilyApp(App):
                                 new_tracks.append(os.path.join(root, file))
                 else:
                     new_tracks.append(path)
+            new_tracks = [self._stable_path(t) for t in new_tracks]
             known = set(self.playlist)
             for t in new_tracks:
                 if t not in known:
@@ -617,6 +627,11 @@ class MelophilyApp(App):
         if dirselect:
             filters = [lambda folder, name: False]
         filechooser = FileChooserListView(path=start_path, filters=filters or [], dirselect=dirselect)
+        # Barre saisissable au stylet ou à la souris (celle de Kivy fait 2 px).
+        scroll = filechooser.layout.ids.scrollview
+        scroll.scroll_type = ['bars', 'content']
+        scroll.bar_width = 18
+        scroll.bar_inactive_color = [0.7, 0.7, 0.7, 0.6]
         path_input = TextInput(
             text=start_path, multiline=False, size_hint_x=1,
             background_color=(0.12, 0.12, 0.12, 1),
