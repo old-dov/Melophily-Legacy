@@ -133,7 +133,7 @@ sed -i 's/^dev_auto_open-b=.*/dev_auto_open-b=2/; s/^dev_automount_removable-b=.
 
 - Journal du lecteur : `~/melophily/run.log`.
 - Journaux audio : `/tmp/pipewire.log`, `/tmp/wireplumber.log`, `/tmp/mpris-proxy.log`.
-- Liste de lecture et réglages enregistrés : `~/.config/onlyaudioplayer/state.json` (le nom vient de l'ancien nom du projet, OnlyAudio).
+- Liste de lecture et réglages enregistrés : `~/.config/melophily/state.json`. Une liste enregistrée par une version antérieure (`~/.config/onlyaudioplayer/`) est recopiée au premier lancement.
 
 ## Licence
 

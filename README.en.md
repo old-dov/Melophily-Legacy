@@ -133,7 +133,7 @@ sed -i 's/^dev_auto_open-b=.*/dev_auto_open-b=2/; s/^dev_automount_removable-b=.
 
 - Player log: `~/melophily/run.log`.
 - Audio logs: `/tmp/pipewire.log`, `/tmp/wireplumber.log`, `/tmp/mpris-proxy.log`.
-- Saved playlist and settings: `~/.config/onlyaudioplayer/state.json` (named after the project's former name, OnlyAudio).
+- Saved playlist and settings: `~/.config/melophily/state.json`. A playlist saved by an earlier version (`~/.config/onlyaudioplayer/`) is copied over on first start.
 
 ## License
 
